@@ -147,3 +147,54 @@ These improvements will support ConceptForge's longer-term objective of producin
 - Entry 3 — by approximately 20 Dec: adaptation, validation and ethics.
 
 The above are planning targets, not official VLE dates.
+
+## Week 4 — Diagnosing misconceptions and adapting Q-learning practice
+
+**Dates** 22–23 December 2026  
+**Project** ConceptForge  
+**Implementation commit** `ae840fe` on `main`
+
+### 1. Conceptual Understanding
+
+When I returned to the project, I wanted to see how much I could reasonably infer from a student's written answer. I used a Q-learning exercise where 22 is the correct temporal difference (TD) target, but the value stored in the Q-table should be 16. The same number could appear in a correct solution, an unfinished calculation or a misconception. I used these differences to test when the system should offer a correction and when it should ask for more information.
+
+### 2. Practical Engagement
+
+I integrated a Q-learning assessment into the Streamlit application. It contains two questions for each of five concepts. Gemini assesses written reasoning against a reference solution and a marking guide. When it flags a possible misconception, it must quote supporting evidence from the answer. Python checks the quotation and verifies numerical results for the two TD update questions.
+
+I tested the following variations of Question A after refining the checks.
+
+| Test input | Observed outcome |
+|---|---|
+| Correct reasoning with a target of 22 and an updated value of 16 | Accepted as correct |
+| Claim that the target always replaces the old value, regardless of the learning rate | Flagged possible misconception M02 |
+| Correct target of 22 with uncertainty about applying the learning rate | Recognised as partly correct |
+| The number 22 on its own | Requested reasoning locally, without calling Gemini |
+| An unrelated statement about backpropagation | Requested clarification without assigning a misconception |
+
+I then tested how the result affected the next exercise. After the M02 error, Learner 1 received Question B on the same concept. This time the target was 20 and the old Q-value was 40. Applying a learning rate of 0.2 gave an updated value of 36. After the correct response, the profile showed two attempts and recommended the learning rate concept. Switching to Learner 2 and back preserved Learner 1's history. A number-only response left the attempt count unchanged.
+
+### 3. Methodological Learning and Challenges
+
+One of the most useful failures occurred when Gemini judged a correct explanation accurately but left the final value field empty. The application withheld feedback even though the quoted sentence explicitly stated the updated value of 16. Replaying the saved response locally helped me isolate the validation issue without generating a different response.
+
+I tested a revised check that recovers an explicit final update from a verified quotation when the model has judged the answer correct. Python compares that number with the reference calculation. Simply searching for the expected number could accept an intermediate result or overlook conflicting statements.
+
+I also compared three explanations of the same incorrect answer. The first versions of the mathematical and step-by-step feedback sounded similar. After refining the prompts and presentation, I obtained three numbered steps, a track analogy and locally checked equations. All three retained the M02 diagnosis. The track example made the role of the learning rate particularly clear to me. Starting at 10 metres and walking halfway towards a flag at 22 metres leaves the learner at 16 metres.
+
+All ten manual checks in the What-If lab matched my expected values. Holding the discount factor at 0.9 and changing the learning rate from 0.5 to 1 moved the updated value from 16 to 22 while the target stayed at 22. The complete automated suite passed all 51 tests.
+
+### 4. Critical and Ethical Perspective
+
+If the application assigns a misconception without enough evidence, that judgement can influence the next question a learner receives. I therefore checked that unclear answers left the profile unchanged. I also observed a temporary Gemini service failure. The application reported that no progress had been recorded, and the same answer received feedback on retry.
+
+Local profiles store attempt details and outcomes. Anyone using the application can select these profiles. Written explanations go to Gemini, and downloaded experiment records can contain the original answer, prompt and model response. I kept the raw diagnostic export outside the implementation commit.
+
+### 5. Reflection and Next Steps
+
+The main lesson for me was that I need to evaluate the model's judgement, the local checks and the learner's experience separately. The automated tests confirmed the behaviours they covered. My manual comparison showed how the feedback changed for one exercise. I still need to investigate how consistently the system handles unfamiliar wording across the other concepts.
+
+I plan to label a wider set of sample answers before running them through the application. I will record missed misconceptions, unsupported flags and requests for clarification separately, then compare the usefulness of the feedback with a simpler prompt.
+
+**AI assistance** I used ChatGPT to help develop the implementation, refine prompts and tests, troubleshoot failures and draft this entry. I ran the application and test suite locally and compared the outputs with the expected calculations and behaviours.
+
