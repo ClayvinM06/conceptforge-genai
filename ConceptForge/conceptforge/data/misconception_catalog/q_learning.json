@@ -1,0 +1,57 @@
+[
+  {
+    "code": "M02",
+    "concept": "TD target and Q-value update",
+    "misconception": "Treating the TD target as the final updated value even when the update only moves part of the way.",
+    "rubric": "Explain how the target is formed and how the learning rate moves the old estimate towards it. Give the correct updated number. Equivalent algebra is valid. A wrong number alone cannot establish this misconception.",
+    "activity": "Compare the target and the update in the lab. Keep the discount fixed and increase the learning rate to 1.",
+    "questions": [
+      {"prompt": "Calculate the updated Q-value for this non-terminal transition. Explain how you used the learning rate.", "values": [10, 0.5, 4, 0.9, 20]},
+      {"prompt": "After this non-terminal transition, what value should be stored in the Q-table? Explain how it differs from the TD target.", "values": [40, 0.2, 10, 0.5, 20]}
+    ]
+  },
+  {
+    "code": "M01",
+    "concept": "Learning rate",
+    "misconception": "Believing that setting the learning rate to 1 erases everything the agent has previously learned.",
+    "rubric": "Explain the replacement of the selected entry and where earlier learning can still contribute. Saying the old value is replaced is correct for that entry. It does not imply a claim about the whole table.",
+    "activity": "Set the learning rate to 1 in the lab. Compare the updated entry with the target and identify which term comes from earlier learning.",
+    "questions": [
+      {"prompt": "In tabular Q-learning, what happens when the learning rate α is 1? Explain whether earlier experience can still influence a non-terminal update.", "reference": "This update sets the selected entry to the TD target. Other entries stay unchanged. With a non-zero discount the target can include next-state estimates learned earlier."},
+      {"prompt": "An agent visits one state–action pair and updates it with α = 1 and γ = 0.9. What happens to the other entries, and can previous estimates influence the new entry?", "reference": "The other table entries remain intact. The updated entry takes the target, which uses the reward and, for a non-terminal transition, the highest prior next-state estimate weighted by 0.9."}
+    ]
+  },
+  {
+    "code": "M03",
+    "concept": "Discount factor",
+    "misconception": "Confusing the role of the discount factor with the learning rate.",
+    "rubric": "Explain the separate roles of γ and α and apply them to the question. Do not penalise different notation if the roles are clear.",
+    "activity": "Set the discount to zero, then set the learning rate to zero instead. Compare which quantity stops changing.",
+    "questions": [
+      {"prompt": "What changes if γ is set to zero while α remains 0.5? Explain which parameter controls the size of the update towards the target.", "reference": "With γ = 0 the target is the immediate reward. The learning rate α = 0.5 still moves the current estimate halfway towards that target."},
+      {"prompt": "In a finite episode with γ = 1 and α = 0.25, are future rewards discounted? How far does one update move towards its target?", "reference": "There is no temporal discounting at γ = 1. The learning rate 0.25 moves the entry one quarter of the distance towards its TD target."}
+    ]
+  },
+  {
+    "code": "M04",
+    "concept": "Estimates and optimality",
+    "misconception": "Assuming the largest current estimate guarantees optimal behaviour or a particular future outcome.",
+    "rubric": "Identify what the maximum refers to and explain why it can be inaccurate. A greedy choice is not by itself a claim of guaranteed optimality.",
+    "activity": "Compare an action with a high estimate after one visit with an action sampled many times. What new observation might reverse the ranking?",
+    "questions": [
+      {"prompt": "The largest next-state action value in the Q-table is 20. Does this guarantee a return of 20? Explain what the maximum represents.", "reference": "It is the highest current estimated action value. Limited experience can make it inaccurate, and realised returns can vary even with accurate estimates."},
+      {"prompt": "After a few episodes, East has an estimated value of 15 and North has 10. What can you conclude about the better action?", "reference": "East is currently preferred by a greedy choice between those actions. The estimates may change with experience, so this is not proof of optimality."}
+    ]
+  },
+  {
+    "code": "M05",
+    "concept": "Model-free learning",
+    "misconception": "Believing Q-learning requires a known model of transition probabilities to update an entry.",
+    "rubric": "Identify the observed transition and the stored values that permit an update without knowing a transition distribution. Do not confuse using a simulator with requiring transition probabilities.",
+    "activity": "List what a robot observes after one move. Separate those observations from knowing the probability of every possible move.",
+    "questions": [
+      {"prompt": "Does tabular Q-learning need a table of transition probabilities? Explain what an agent uses to update one entry instead.", "reference": "No. An observed state, action, reward and next state, with a terminal flag if needed, allow an update using current Q estimates and the selected parameters."},
+      {"prompt": "A robot can observe the reward and next state after acting, but lacks a map of transition probabilities. Can it perform a Q-learning update? Explain.", "reference": "Yes. It uses the sampled transition and current Q-values for the update. A probability model of how the environment changes is unnecessary."}
+    ]
+  }
+]

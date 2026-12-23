@@ -1,8 +1,9 @@
-"""ConceptForge — Week 3: baseline vs structured lesson generation."""
 
 import json
 
 import streamlit as st
+
+from core.diagnosis_ui import assessment
 
 from core.lesson_generator import generate_lesson
 from core.structured_lesson_generator import generate_structured_lesson, lesson_to_markdown
@@ -13,7 +14,7 @@ st.set_page_config(page_title="ConceptForge | Learning Studio", page_icon="🧠"
 
 st.title("🧠 ConceptForge")
 st.caption("An Adaptive Generative AI Platform for Personalized STEM Learning")
-st.info("Week 3: Compare the original Markdown generator with structured JSON generation. Quizzes and adaptation are coming later.")
+st.caption("Select Q-learning and open Assessment to practise with free-text feedback.")
 
 with st.sidebar:
     st.header("Learning settings")
@@ -121,10 +122,7 @@ with lesson_tab:
             st.code(record["prompt"], language="text")
 
 with quiz_tab:
-    st.markdown("#### Adaptive learning workflow")
-    st.write("The model will later generate five multiple-choice questions linked to learning objectives.")
-    st.write("Python will score answers and request targeted explanations for missed objectives.")
-    st.button("Generate five-question quiz", disabled=True, help="Scheduled for a later week")
+    assessment(topic, difficulty)
 
 with roadmap_tab:
     st.markdown("#### Key milestones")
@@ -132,7 +130,7 @@ with roadmap_tab:
         {"Phase": "Week 1", "Deliverable": "Specification, repository and UI prototype"},
         {"Phase": "Week 2", "Deliverable": "First live Gemini-generated lesson"},
         {"Phase": "Week 3", "Deliverable": "Pydantic schema and structured lesson experiments"},
-        {"Phase": "Weeks 4–7", "Deliverable": "Quiz generation, validation and adaptive feedback"},
+        {"Phase": "Week 4", "Deliverable": "Q-learning diagnostic practice and local learner profiles"},
         {"Phase": "Weeks 8–11", "Deliverable": "Evaluation and curated learning packs"},
         {"Phase": "Weeks 12–13", "Deliverable": "Final portfolio and submission by 30 Jan 2027"},
     ])
