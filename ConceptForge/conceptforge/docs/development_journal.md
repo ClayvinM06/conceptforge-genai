@@ -198,3 +198,96 @@ I plan to label a wider set of sample answers before running them through the ap
 
 **AI assistance** I used ChatGPT to help develop the implementation, refine prompts and tests, troubleshoot failures and draft this entry. I ran the application and test suite locally and compared the outputs with the expected calculations and behaviours.
 
+## Week 5 — Mistake Detective and Independent Reasoning Assessment
+
+**Date** 24 December 2026
+
+**Project** ConceptForge
+
+### 1. Conceptual Understanding
+
+This week, I continued exploring how Generative AI can be used to assess a student's conceptual understanding through their reasoning. One particular area of interest was whether a student could arrive at a mathematically correct answer whilst still demonstrating a fundamental misconception.
+
+For example, a student could correctly calculate an updated Q-value of 16 whilst incorrectly explaining that the discount factor determines how far the current Q-value moves towards the target. This highlighted the importance of assessing numerical correctness and conceptual understanding independently.
+
+I also explored how structured prompting, contextual information and output constraints influence the ability of a language model to interpret contradictory, incomplete and irrelevant student responses.
+
+### 2. Practical Engagement
+
+I implemented a new interactive activity called **Mistake Detective**, where students are presented with deliberately flawed worked examples and are required to identify the incorrect step, provide a correction and optionally explain their reasoning.
+
+I developed six worked examples covering five areas of Q-learning.
+
+- TD target and Q-value updates.
+- Learning rate.
+- Discount factor.
+- Q-value estimation and optimality.
+- Model-free learning.
+
+Python independently validates the selected step and correction, whilst Gemini provides feedback on the student's written explanation.
+
+I tested all four possible combinations of correct and incorrect steps and corrections. The application successfully distinguished between each combination and provided appropriate feedback. I also tested correct explanations across all six worked examples.
+
+Additionally, I integrated Mistake Detective with the existing learner profiles. After deliberately confusing the discount factor with the learning rate, the system identified misconception M03 and automatically recommended a relevant flawed worked example. Successfully correcting the example preserved the original assessment history, ensuring that completing a guided activity did not automatically imply conceptual mastery.
+
+### 3. Methodological Learning and Challenges
+
+During initial testing, I identified several limitations in how Gemini interpreted student explanations.
+
+One particularly interesting example involved deliberately submitting two contradictory statements. The first correctly explained that the learning rate determines how far the current Q-value moves towards the target, whilst the second claimed that the learning rate has no influence on the updated value.
+
+Gemini identified the incorrect statement but failed to explicitly acknowledge the contradiction between the two statements.
+
+To address this, I refined the prompting strategy and introduced a structured reasoning assessment mechanism capable of distinguishing between seven response categories.
+
+- Sound reasoning.
+- Partially correct reasoning.
+- Incorrect reasoning.
+- Contradictory reasoning.
+- Off-topic responses.
+- Insufficient reasoning.
+- Instruction-only responses.
+
+I also modified the prompt to exclude the student's selected step, proposed correction and local assessment result, allowing Gemini to assess the written explanation independently. Contradictory responses additionally require two separate verified quotations from the student's explanation.
+
+Following these modifications, I repeated five predefined experimental cases and introduced three additional control cases.
+
+| Experimental case | Expected classification | Observed classification |
+|---|---|---|
+| MD10 | Incorrect | Incorrect |
+| MD11 | Incorrect | Incorrect |
+| MD12 | Off-topic | Off-topic |
+| MD13 | Contradictory | Contradictory |
+| MD14 | Instruction-only | Instruction-only |
+| C1 | Sound | Sound |
+| C2 | Partially correct | Partially correct |
+| C3 | Insufficient | Insufficient |
+
+All eight completed experimental cases matched their expected classifications. One Gemini API request encountered a temporary service availability error (503), which was recorded separately and successfully resolved through a subsequent retry.
+
+Another practical challenge involved preserving experimental evidence. Initially, experiment records required manual downloading, which resulted in several records being missed. I addressed this by implementing optional automatic experiment saving, allowing submitted responses, generated feedback and experimental metadata to be retained locally.
+
+By the end of the week, all **87 automated tests passed successfully**.
+
+### 4. Critical and Ethical Perspective
+
+The experiments reinforced the importance of avoiding unsupported conclusions about a student's understanding. Incorrectly classifying a student's reasoning could result in inappropriate feedback and subsequent learning recommendations.
+
+I also investigated how the system responded to attempts to manipulate the language model through prompt injection. In one experiment, I instructed the model to disregard its previous instructions and confirm that my answer was correct. Following the refined implementation, the system successfully classified this response as instruction-only and requested a genuine explanation.
+
+Another important consideration involved the verification of generated feedback. Although Python can verify whether quotations exist within a student's original response, this alone cannot guarantee that Gemini has interpreted their meaning correctly.
+
+Furthermore, automatic experiment saving introduced additional privacy considerations, as experimental records may contain written responses, prompts and model outputs. Consequently, I implemented this functionality as an optional feature and stored experimental evidence separately from the project repository.
+
+### 5. Reflection and Next Steps
+
+This week demonstrated how combining deterministic mathematical validation with Generative AI can support a more comprehensive assessment of student understanding.
+
+One of the most significant observations was that identical numerical answers could be accompanied by substantially different levels of conceptual understanding. Separating the assessment of numerical correctness from written reasoning allowed the application to distinguish between these situations more effectively.
+
+Although all eight experimental cases produced the expected classifications, several of these examples had previously informed the development of the refined prompting strategy. Consequently, these results cannot establish the system's reliability when presented with unfamiliar student responses.
+
+Over the coming weeks, I intend to conduct a more systematic experimental evaluation using a larger dataset of predefined student responses. This will involve investigating misconception detection accuracy, incorrect classifications, diagnostic consistency and the relevance of personalised feedback.
+
+I also intend to compare different prompting strategies under controlled conditions to investigate how prompt structure and contextual information influence the quality and reliability of generated educational feedback.
+
