@@ -4,17 +4,18 @@ import json
 import streamlit as st
 
 from core.diagnosis_ui import assessment
+from core.detective_ui import detective
 
 from core.lesson_generator import generate_lesson
 from core.structured_lesson_generator import generate_structured_lesson, lesson_to_markdown
 from core.topics import LEVELS, TOPICS
 from models.schemas import StructuredLesson
 
-st.set_page_config(page_title="ConceptForge | Learning Studio", page_icon="🧠", layout="wide")
+st.set_page_config(page_title="ConceptForge | Learning Studio", layout="wide")
 
-st.title("🧠 ConceptForge")
+st.title("ConceptForge")
 st.caption("An Adaptive Generative AI Platform for Personalized STEM Learning")
-st.caption("Select Q-learning and open Assessment to practise with free-text feedback.")
+st.caption("Select Q-learning to practise in Assessment or investigate a flawed solution in Mistake Detective.")
 
 with st.sidebar:
     st.header("Learning settings")
@@ -26,7 +27,7 @@ with st.sidebar:
 st.subheader(f"{topic} — {difficulty}")
 st.write(TOPICS[topic]["description"])
 
-lesson_tab, quiz_tab, roadmap_tab = st.tabs(["📘 Learning Studio", "📝 Assessment", "🗓️ Roadmap"])
+lesson_tab, quiz_tab, detective_tab, roadmap_tab = st.tabs(["Learning Studio", "Assessment", "Mistake Detective", "Roadmap"])
 
 with lesson_tab:
     st.markdown("#### Learning objectives")
@@ -124,6 +125,9 @@ with lesson_tab:
 with quiz_tab:
     assessment(topic, difficulty)
 
+with detective_tab:
+    detective(topic, difficulty)
+
 with roadmap_tab:
     st.markdown("#### Key milestones")
     st.table([
@@ -131,6 +135,7 @@ with roadmap_tab:
         {"Phase": "Week 2", "Deliverable": "First live Gemini-generated lesson"},
         {"Phase": "Week 3", "Deliverable": "Pydantic schema and structured lesson experiments"},
         {"Phase": "Week 4", "Deliverable": "Q-learning diagnostic practice and local learner profiles"},
+        {"Phase": "Week 5", "Deliverable": "Mistake Detective and corrective practice"},
         {"Phase": "Weeks 8–11", "Deliverable": "Evaluation and curated learning packs"},
         {"Phase": "Weeks 12–13", "Deliverable": "Final portfolio and submission by 30 Jan 2027"},
     ])
