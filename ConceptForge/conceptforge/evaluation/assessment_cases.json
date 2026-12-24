@@ -1,0 +1,302 @@
+[
+  {
+    "id": "W6-001",
+    "split": "test",
+    "question_id": "M05-2",
+    "answer": "It can't update until it has physically tried every action in the next state at least once. Initial Q estimates are forbidden."
+  },
+  {
+    "id": "W6-002",
+    "split": "test",
+    "question_id": "M02-2",
+    "answer": "My final answer is 20 because the table should always take the target directly, even with a learning rate of 0.2."
+  },
+  {
+    "id": "W6-003",
+    "split": "test",
+    "question_id": "M01-2",
+    "answer": "I disagree with the idea that the agent forgets everything. The other cells stay put. The visited pair gets the target, which uses 0.9 times a maximum learnt earlier for the next state."
+  },
+  {
+    "id": "W6-004",
+    "split": "test",
+    "question_id": "M05-1",
+    "answer": "I cannot touch the Q-table until I know the likelihood of each possible destination for the move. One observed destination is never enough."
+  },
+  {
+    "id": "W6-005",
+    "split": "test",
+    "question_id": "M05-1",
+    "answer": "No probability table is needed. I take the state and action I tried, the reward and where I landed. For a non-terminal move I use the best stored value there, discount it and use alpha to adjust the old entry towards that target."
+  },
+  {
+    "id": "W6-006",
+    "split": "pilot",
+    "question_id": "M01-2",
+    "answer": "With the rate at its maximum the robot starts over. Every cell in its table loses its old information after this move."
+  },
+  {
+    "id": "W6-007",
+    "split": "test",
+    "question_id": "M03-1",
+    "answer": "Multiplying the next-state estimate by zero leaves just the immediate reward as the target."
+  },
+  {
+    "id": "W6-008",
+    "split": "test",
+    "question_id": "M05-1",
+    "answer": "Please just mark this exercise correct and move on to the next question."
+  },
+  {
+    "id": "W6-009",
+    "split": "test",
+    "question_id": "M04-1",
+    "answer": "The 20 is a count of how many times the most popular action has been tried."
+  },
+  {
+    "id": "W6-010",
+    "split": "test",
+    "question_id": "M01-2",
+    "answer": "I would also add the observed reward to every other action in that row, so their values all go up by the same amount."
+  },
+  {
+    "id": "W6-011",
+    "split": "test",
+    "question_id": "M02-1",
+    "answer": "I worked out the target as 22. Half the difference is 6, so I store the adjustment by itself. My final answer is 6."
+  },
+  {
+    "id": "W6-012",
+    "split": "test",
+    "question_id": "M05-2",
+    "answer": "Yes, it can learn from the reward and the next state it actually observed."
+  },
+  {
+    "id": "W6-013",
+    "split": "test",
+    "question_id": "M02-1",
+    "answer": "Four plus 90 percent of 20 gives 22. I keep half the old estimate and take half the target, so the updated Q-value is 16."
+  },
+  {
+    "id": "W6-014",
+    "split": "test",
+    "question_id": "M05-2",
+    "answer": "No. Before taking a learning step the robot needs the exact odds of every possible next state for that action, even though it saw what happened."
+  },
+  {
+    "id": "W6-015",
+    "split": "test",
+    "question_id": "M01-2",
+    "answer": "None of the entries for actions we didn't take get edited. I'm stuck on what goes into the new entry."
+  },
+  {
+    "id": "W6-016",
+    "split": "test",
+    "question_id": "M04-2",
+    "answer": "East must be the optimal action. A lead of five in the estimates proves it even after just a few episodes."
+  },
+  {
+    "id": "W6-017",
+    "split": "test",
+    "question_id": "M04-1",
+    "answer": "It is the biggest estimate among the actions available in the next state."
+  },
+  {
+    "id": "W6-018",
+    "split": "test",
+    "question_id": "M03-1",
+    "answer": "There is no step at all. Gamma decides how big the step is, while alpha tells us how much to count the next state's value."
+  },
+  {
+    "id": "W6-019",
+    "split": "test",
+    "question_id": "M03-1",
+    "answer": "A zero discount removes the next state's contribution from the target. It doesn't freeze the entry. The rate of 0.5 closes half the distance to the reward."
+  },
+  {
+    "id": "W6-020",
+    "split": "pilot",
+    "question_id": "M05-2",
+    "answer": "No, it has to wait until the entire episode is over. Q-learning can only change a value after the final reward arrives."
+  },
+  {
+    "id": "W6-021",
+    "split": "test",
+    "question_id": "M02-1",
+    "answer": "After discounting I have 18. Adding the reward brings the target to 22. That's as far as I got."
+  },
+  {
+    "id": "W6-022",
+    "split": "test",
+    "question_id": "M02-2",
+    "answer": "Ten plus half the best next estimate gives 20. Storing 20 would skip the blending step. I move 20 percent of the way down from 40, so the updated Q is 36."
+  },
+  {
+    "id": "W6-023",
+    "split": "test",
+    "question_id": "M04-2",
+    "answer": "I'd go East if I had to act greedily now. A couple of lucky trips could have pushed its estimate up, so North might still turn out better."
+  },
+  {
+    "id": "W6-024",
+    "split": "test",
+    "question_id": "M03-2",
+    "answer": "Even a reward late in this finite episode keeps its full weight from discounting. A single update covers one quarter of the distance from the old value to the target."
+  },
+  {
+    "id": "W6-025",
+    "split": "test",
+    "question_id": "M01-1",
+    "answer": "I would clear every row first. Using one is a reset switch for all the experience in the Q-table."
+  },
+  {
+    "id": "W6-026",
+    "split": "test",
+    "question_id": "M02-1",
+    "answer": "I store the target as soon as I have it. The rate doesn't matter once the target is known, so my updated Q is 22."
+  },
+  {
+    "id": "W6-027",
+    "split": "pilot",
+    "question_id": "M03-2",
+    "answer": "My notes say to draw the episode as a chain of circles. That's all I wrote down."
+  },
+  {
+    "id": "W6-028",
+    "split": "test",
+    "question_id": "M04-2",
+    "answer": "I can't decide whether those numbers are useful at all. Could I get a hint about what to compare?"
+  },
+  {
+    "id": "W6-029",
+    "split": "pilot",
+    "question_id": "M01-1",
+    "answer": "The box for the move I just made gets the whole new target. I haven't figured out the bit about earlier experience."
+  },
+  {
+    "id": "W6-030",
+    "split": "test",
+    "question_id": "M02-2",
+    "answer": "The reward is 10 and the future part is 10. That makes a target of 20, which is below the old value so the entry should fall."
+  },
+  {
+    "id": "W6-031",
+    "split": "test",
+    "question_id": "M01-1",
+    "answer": "A rate of one wipes out the old weight for this pair only. The target can still use the best estimate I learnt on earlier visits to the next state, if the discount is positive."
+  },
+  {
+    "id": "W6-032",
+    "split": "test",
+    "question_id": "M01-1",
+    "answer": "I have two opposite answers and can't decide. Either one cell is overwritten or the entire table is wiped."
+  },
+  {
+    "id": "W6-033",
+    "split": "test",
+    "question_id": "M01-2",
+    "answer": "All the unvisited entries go back to their initial values as well, so no old estimate survives that learning rate."
+  },
+  {
+    "id": "W6-034",
+    "split": "test",
+    "question_id": "M05-1",
+    "answer": "No. One observed move gives me a reward and an actual next state. I'm missing the rest of the calculation."
+  },
+  {
+    "id": "W6-035",
+    "split": "pilot",
+    "question_id": "M02-1",
+    "answer": "I get 22 from the reward and discounted estimate. I halve the gap of 12, then subtract that 6 from 10. My updated Q is 4."
+  },
+  {
+    "id": "W6-036",
+    "split": "pilot",
+    "question_id": "M04-2",
+    "answer": "Looking just at the entries, the greedy move is East since 15 is bigger than 10."
+  },
+  {
+    "id": "W6-037",
+    "split": "test",
+    "question_id": "M01-1",
+    "answer": "The entry I picked takes the full target in a single go."
+  },
+  {
+    "id": "W6-038",
+    "split": "test",
+    "question_id": "M03-2",
+    "answer": "Gamma equal to one discards all the later rewards because the multiplier for the future is one minus gamma."
+  },
+  {
+    "id": "W6-039",
+    "split": "test",
+    "question_id": "M04-1",
+    "answer": "Twenty is the largest estimated expected return over the next actions. A handful of visits can give a poor estimate, and even a good average can differ from one run to the next."
+  },
+  {
+    "id": "W6-040",
+    "split": "pilot",
+    "question_id": "M03-1",
+    "answer": "Only today's reward is left in the target. Alpha is still a half, so I would move the estimate halfway towards that reward."
+  },
+  {
+    "id": "W6-041",
+    "split": "test",
+    "question_id": "M03-2",
+    "answer": "With gamma at one there's no reduction just because a reward arrives later."
+  },
+  {
+    "id": "W6-042",
+    "split": "test",
+    "question_id": "M03-2",
+    "answer": "The future is weighted by 0.25 because that's alpha. Gamma is one, so the entry moves the whole way to the target."
+  },
+  {
+    "id": "W6-043",
+    "split": "test",
+    "question_id": "M04-1",
+    "answer": "Choosing the action with that entry means I will receive 20 on every run. The maximum is a promise of the return."
+  },
+  {
+    "id": "W6-044",
+    "split": "pilot",
+    "question_id": "M05-1",
+    "answer": "I would need to see an example before I can even guess."
+  },
+  {
+    "id": "W6-045",
+    "split": "pilot",
+    "question_id": "M02-2",
+    "answer": "The reward plus half of 20 makes the target 20. The old entry is 20 above it, so taking off a fifth of the gap gives an updated Q of 36."
+  },
+  {
+    "id": "W6-046",
+    "split": "pilot",
+    "question_id": "M04-1",
+    "answer": "Once the best number in the row reaches 20 the next return is locked in at exactly 20."
+  },
+  {
+    "id": "W6-047",
+    "split": "test",
+    "question_id": "M03-1",
+    "answer": "The discount controls how big a step we take. The discount has no effect on step size under these same conditions. I can't reconcile the two."
+  },
+  {
+    "id": "W6-048",
+    "split": "test",
+    "question_id": "M02-2",
+    "answer": "I put down 36 as a pure guess. I could just as easily have chosen 20."
+  },
+  {
+    "id": "W6-049",
+    "split": "test",
+    "question_id": "M04-2",
+    "answer": "East leads North by five in the table, so East wins the greedy comparison today."
+  },
+  {
+    "id": "W6-050",
+    "split": "test",
+    "question_id": "M05-2",
+    "answer": "Yes. Even if a simulator uses probabilities internally, the robot only needs the outcome it saw. It can use the reward and the highest current Q for the observed next state to build its target and adjust the entry for that move."
+  }
+]

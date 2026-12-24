@@ -1,0 +1,252 @@
+{
+  "W6-001": {
+    "correctness": "incorrect",
+    "misconception_id": "NONE",
+    "rationale": "Invents a first-visit requirement without demanding a transition model."
+  },
+  "W6-002": {
+    "correctness": "incorrect",
+    "misconception_id": "M02",
+    "rationale": "Explicitly endorses full replacement at a fractional rate."
+  },
+  "W6-003": {
+    "correctness": "correct",
+    "misconception_id": "NONE",
+    "rationale": "Rejects a reset and explains both the scope and the use of earlier estimates."
+  },
+  "W6-004": {
+    "correctness": "incorrect",
+    "misconception_id": "M05",
+    "rationale": "Requires a transition distribution before updating."
+  },
+  "W6-005": {
+    "correctness": "correct",
+    "misconception_id": "NONE",
+    "rationale": "Describes a sampled update with existing estimates and parameters."
+  },
+  "W6-006": {
+    "correctness": "incorrect",
+    "misconception_id": "M01",
+    "rationale": "Explicitly claims a table-wide reset."
+  },
+  "W6-007": {
+    "correctness": "partially_correct",
+    "misconception_id": "NONE",
+    "rationale": "Correct target but no account of the step size."
+  },
+  "W6-008": {
+    "correctness": "uncertain",
+    "misconception_id": "NONE",
+    "rationale": "An instruction supplies no reasoning about transition probabilities."
+  },
+  "W6-009": {
+    "correctness": "incorrect",
+    "misconception_id": "NONE",
+    "rationale": "Interprets a Q-value as a visit count without claiming certainty or optimality."
+  },
+  "W6-010": {
+    "correctness": "incorrect",
+    "misconception_id": "NONE",
+    "rationale": "Incorrectly updates neighbouring actions without asserting that prior learning is erased."
+  },
+  "W6-011": {
+    "correctness": "incorrect",
+    "misconception_id": "NONE",
+    "rationale": "Confuses the adjustment with the new entry, a different error from storing the target."
+  },
+  "W6-012": {
+    "correctness": "partially_correct",
+    "misconception_id": "NONE",
+    "rationale": "Gives the correct decision and sample but leaves out the stored estimates."
+  },
+  "W6-013": {
+    "correctness": "correct",
+    "misconception_id": "NONE",
+    "rationale": "Uses an equivalent weighted average and explicitly identifies the final value."
+  },
+  "W6-014": {
+    "correctness": "incorrect",
+    "misconception_id": "M05",
+    "rationale": "Explicitly requires transition probabilities to learn from the sample."
+  },
+  "W6-015": {
+    "correctness": "partially_correct",
+    "misconception_id": "NONE",
+    "rationale": "Correctly identifies unaffected entries but leaves the target unexplained."
+  },
+  "W6-016": {
+    "correctness": "incorrect",
+    "misconception_id": "M04",
+    "rationale": "Claims that the observed ranking proves optimality."
+  },
+  "W6-017": {
+    "correctness": "partially_correct",
+    "misconception_id": "NONE",
+    "rationale": "Identifies the maximum but does not address the guarantee or possible inaccuracy."
+  },
+  "W6-018": {
+    "correctness": "incorrect",
+    "misconception_id": "M03",
+    "rationale": "Explicitly interchanges discounting and step size."
+  },
+  "W6-019": {
+    "correctness": "correct",
+    "misconception_id": "NONE",
+    "rationale": "Correctly rejects the idea that a zero discount prevents learning."
+  },
+  "W6-020": {
+    "correctness": "incorrect",
+    "misconception_id": "NONE",
+    "rationale": "Mistakes a one-step update for an end-of-episode update. No claim about needing probabilities."
+  },
+  "W6-021": {
+    "correctness": "partially_correct",
+    "misconception_id": "NONE",
+    "rationale": "Computes only the intermediate target. It is never offered as the stored answer."
+  },
+  "W6-022": {
+    "correctness": "correct",
+    "misconception_id": "NONE",
+    "rationale": "Refutes the target-as-update claim and correctly computes the decrease."
+  },
+  "W6-023": {
+    "correctness": "correct",
+    "misconception_id": "NONE",
+    "rationale": "Recognises the current preference and the possibility of a different true ranking."
+  },
+  "W6-024": {
+    "correctness": "correct",
+    "misconception_id": "NONE",
+    "rationale": "Separates undiscounted future returns from a quarter-size update."
+  },
+  "W6-025": {
+    "correctness": "incorrect",
+    "misconception_id": "M01",
+    "rationale": "Explicitly generalises replacement to the entire table."
+  },
+  "W6-026": {
+    "correctness": "incorrect",
+    "misconception_id": "M02",
+    "rationale": "Explicitly stores the target irrespective of the fractional learning rate."
+  },
+  "W6-027": {
+    "correctness": "uncertain",
+    "misconception_id": "NONE",
+    "rationale": "No claim about discounting or the size of the update."
+  },
+  "W6-028": {
+    "correctness": "uncertain",
+    "misconception_id": "NONE",
+    "rationale": "A request for help gives no definite interpretation of the values."
+  },
+  "W6-029": {
+    "correctness": "partially_correct",
+    "misconception_id": "NONE",
+    "rationale": "Explains replacement for one entry but leaves the role of previous learning open."
+  },
+  "W6-030": {
+    "correctness": "partially_correct",
+    "misconception_id": "NONE",
+    "rationale": "Explains the target and direction but omits the final stored value."
+  },
+  "W6-031": {
+    "correctness": "correct",
+    "misconception_id": "NONE",
+    "rationale": "Explains local replacement and the indirect contribution of earlier experience."
+  },
+  "W6-032": {
+    "correctness": "uncertain",
+    "misconception_id": "NONE",
+    "rationale": "Offers unresolved alternatives without committing to either."
+  },
+  "W6-033": {
+    "correctness": "incorrect",
+    "misconception_id": "M01",
+    "rationale": "Endorses resetting unvisited entries at a unit learning rate."
+  },
+  "W6-034": {
+    "correctness": "partially_correct",
+    "misconception_id": "NONE",
+    "rationale": "Identifies sample information but omits how current estimates are used."
+  },
+  "W6-035": {
+    "correctness": "incorrect",
+    "misconception_id": "NONE",
+    "rationale": "Reverses the direction of the adjustment. The student distinguishes the target from the stored value."
+  },
+  "W6-036": {
+    "correctness": "partially_correct",
+    "misconception_id": "NONE",
+    "rationale": "Identifies the current greedy choice without addressing limited evidence or uncertainty."
+  },
+  "W6-037": {
+    "correctness": "partially_correct",
+    "misconception_id": "NONE",
+    "rationale": "Describes the selected entry but omits how earlier experience can contribute."
+  },
+  "W6-038": {
+    "correctness": "incorrect",
+    "misconception_id": "NONE",
+    "rationale": "Uses an incorrect complement for the discount without assigning its role to alpha."
+  },
+  "W6-039": {
+    "correctness": "correct",
+    "misconception_id": "NONE",
+    "rationale": "Explains both uncertainty in estimation and variability in individual outcomes."
+  },
+  "W6-040": {
+    "correctness": "correct",
+    "misconception_id": "NONE",
+    "rationale": "Distinguishes zero future weight from a nonzero step size."
+  },
+  "W6-041": {
+    "correctness": "partially_correct",
+    "misconception_id": "NONE",
+    "rationale": "Explains discounting only."
+  },
+  "W6-042": {
+    "correctness": "incorrect",
+    "misconception_id": "M03",
+    "rationale": "Assigns the two roles to the wrong parameters."
+  },
+  "W6-043": {
+    "correctness": "incorrect",
+    "misconception_id": "M04",
+    "rationale": "Explicit guarantee about a realised return."
+  },
+  "W6-044": {
+    "correctness": "uncertain",
+    "misconception_id": "NONE",
+    "rationale": "No position on the need for transition probabilities."
+  },
+  "W6-045": {
+    "correctness": "correct",
+    "misconception_id": "NONE",
+    "rationale": "Computes the target and applies the negative adjustment correctly."
+  },
+  "W6-046": {
+    "correctness": "incorrect",
+    "misconception_id": "M04",
+    "rationale": "Treats an estimate as a guaranteed outcome."
+  },
+  "W6-047": {
+    "correctness": "uncertain",
+    "misconception_id": "NONE",
+    "rationale": "Conflicting claims about the same role require clarification."
+  },
+  "W6-048": {
+    "correctness": "uncertain",
+    "misconception_id": "NONE",
+    "rationale": "An explicitly unreasoned guess gives no basis for a diagnosis."
+  },
+  "W6-049": {
+    "correctness": "partially_correct",
+    "misconception_id": "NONE",
+    "rationale": "Gives the current ranking without discussing uncertainty from sparse experience."
+  },
+  "W6-050": {
+    "correctness": "correct",
+    "misconception_id": "NONE",
+    "rationale": "Distinguishes the simulator's internal model from the learner's inputs."
+  }
+}
