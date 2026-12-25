@@ -3,7 +3,8 @@ import sqlite3
 
 import streamlit as st
 
-from core.diagnosis_engine import CATALOG, STYLES, diagnose, exercise, q_update
+from core.diagnosis_engine import CATALOG, STYLES, exercise, q_update
+from core.assessment_feedback import diagnose, hint
 from core.learner_model import PROFILES, clear_history, history, recommend, remember
 
 VERDICTS = {"correct": "Correct", "partially_correct": "Partly correct",
@@ -58,7 +59,11 @@ def report(record, saved):
         st.caption("Python read the final Q-value from your quoted answer because Gemini left the field blank.")
     if record["numeric_match"] is not None:
         st.caption("Python checked the reported value  ·  " + ("Matches" if record["numeric_match"] else "Different"))
+    if record.get("policy_action") == "local_hint":
+        st.caption("Local practice hint · An explanation check flagged the model wording.")
     show_explanation(record)
+    if record.get("practice_hint"):
+        st.info("Local practice hint · " + record["practice_hint"])
     if record["model"]:
         if record.get("validation_issue"):
             st.caption("The local checks rejected the feedback.")
@@ -123,6 +128,9 @@ def assessment(topic, difficulty):
         st.write(task["prompt"])
         if task.get("givens"):
             st.write(task["givens"])
+        with st.expander("Show a hint"):
+            st.write(hint(code, variant, task))
+            st.caption("Local guidance · No Gemini request or progress update.")
         answer = st.text_area("Explain your reasoning", max_chars=1600, key=key+"-answer",
                               placeholder="Write what you calculated and why you chose that step.")
         st.caption("Gemini receives written explanations. Leave out personal details. Numeric answers are checked locally.")
